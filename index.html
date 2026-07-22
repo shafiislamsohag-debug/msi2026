@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert bro Devloper | Queen Developer & Coder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #050811;
+            --card-bg: rgba(13, 20, 38, 0.75);
+            --cyan-glow: #00f3ff;
+            --magenta-glow: #ff0055;
+            --purple-glow: #8a2be2;
+            --gold-glow: #ffd700;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 243, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas Cyber Background */
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Top Notification Ticker Bar */
+
+        .ticker-wrap {
+            width: 100%;
+            background: linear-gradient(90deg, #050811, #0a1128, #050811);
+            border-bottom: 1px solid var(--cyan-glow);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            overflow: hidden;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .ticker-heading {
+            background: var(--cyan-glow);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px var(--cyan-glow);
+            z-index: 2;
+        }
+
+        .ticker-content {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 35s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 30px;
+            font-size: 14px;
+            color: #22d3ee;
+            font-weight: 600;
+        }
+
+        .ticker-item i {
+            color: #4ade80;
+            margin-right: 8px;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Header / Navbar */
+
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+            position: relative;
+            z-index: 90;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo i {
+            font-size: 2.2rem;
+            color: var(--cyan-glow);
+            text-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, var(--cyan-glow) 50%, var(--magenta-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan-glow);
+            background: rgba(0, 243, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            display: inline-block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon-btn {
+            position: relative;
+            background: rgba(0, 243, 255, 0.08);
+            border: 1px solid var(--cyan-glow);
+            color: var(--cyan-glow);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .cart-icon-btn:hover {
+            background: var(--cyan-glow);
+            color: #000;
+            box-shadow: 0 0 20px var(--cyan-glow);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--magenta-glow);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--magenta-glow);
+        }
+
+        /* Hero Banner */
+
+        .hero {
+            padding: 60px 8% 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-tag {
+            font-family: 'Fira Code', monospace;
+            color: var(--magenta-glow);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px var(--magenta-glow);
+            display: inline-block;
+            background: rgba(255, 0, 85, 0.1);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 0, 85, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+        }
+
+        .hero h1 span {
+            color: var(--cyan-glow);
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Section Titles */
+
+        .section-header {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+            margin: 8px auto 0;
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        /* Grid Layout for Products */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 8% 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Product Card - Ultra Luxury Cyber Styling */
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyan-glow), var(--purple-glow), var(--magenta-glow));
+            opacity: 0.7;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan-glow);
+            box-shadow: 0 12px 30px rgba(0, 243, 255, 0.25);
+        }
+
+        .product-img-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img-box i {
+            font-size: 4.5rem;
+            color: var(--cyan-glow);
+            filter: drop-shadow(0 0 15px var(--cyan-glow));
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-box i {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .badge-premium {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #ff0055, #8a2be2);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+        }
+
+        .product-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold-glow);
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 22px;
+            flex-grow: 1;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--cyan-glow);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Cyber Buttons */
+
+        .btn-cyber {
+            flex: 1;
+            padding: 12px 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 1px;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #00f3ff 0%, #0066ff 100%);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .btn-buy:hover {
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.8);
+            transform: scale(1.03);
+        }
+
+        .btn-cart {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--cyan-glow);
+            border: 1px solid var(--cyan-glow);
+        }
+
+        .btn-cart:hover {
+            background: rgba(0, 243, 255, 0.15);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            transform: scale(1.03);
+        }
+
+        /* Bot Cards Special Section */
+
+        .bots-section {
+            background: rgba(13, 20, 38, 0.5);
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        /* Reviews Section */
+
+        .reviews-container {
+            padding: 0 8% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .review-card:hover {
+            border-color: rgba(0, 243, 255, 0.4);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan-glow), var(--purple-glow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .user-info .name {
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .user-info .tag {
+            font-size: 0.75rem;
+            color: var(--cyan-glow);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Floating WhatsApp Button */
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.9);
+        }
+
+        /* Help Button Floating Left */
+
+        .help-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #00f3ff, #0066ff);
+            color: #000;
+            padding: 14px 22px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            z-index: 1000;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .help-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+        }
+
+        /* Modals (Payment & Cart Drawer) */
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-card {
+            background: #0a1128;
+            border: 2px solid var(--cyan-glow);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--magenta-glow);
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .binance-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed var(--gold-glow);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .binance-id {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.8rem;
+            color: var(--gold-glow);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+
+        .binance-name {
+            color: var(--cyan-glow);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Cart Drawer */
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: #080d1a;
+            border-left: 2px solid var(--cyan-glow);
+            z-index: 2500;
+            transition: right 0.4s ease;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+        }
+
+        .cart-total-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        /* Toast Sound Notification */
+
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #00f3ff, #ff0055);
+            color: #000;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            padding: 12px 25px;
+            border-radius: 30px;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+            z-index: 3000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-notify.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cyber Background Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Top Live Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-heading"><i class="fas fa-bolt"></i> LIVE PURCHASES</div>
+        <div class="ticker-content">
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Ahmed just bought Quotex Extension ($30)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Ali just bought Binance Coding ($120)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Usman purchased Quotex Premium App ($45)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Hassan bought Meeru Bot ($10)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Zubair bought Tradowix Coding ($40)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Shahzaib purchased SP Bot ($10)</div>
+            <!-- Duplicate for smooth seamless looping -->
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Ahmed just bought Quotex Extension ($30)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Ali just bought Binance Coding ($120)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Usman purchased Quotex Premium App ($45)</div>
+            <div class="ticker-item"><i class="fas fa-check-circle"></i> Hassan bought Meeru Bot ($10)</div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="brand-logo">
+            <i class="fas fa-code"></i>
+            <div>
+                <div class="brand-title">EXPERT BRO DEVLOPER</div>
+                <div class="subtitle-badge"><i class="fas fa-crown"></i> Queen Developer and Coder</div>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <div class="cart-icon-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="cart-badge" id="cartCount">0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tag"><i class="fas fa-terminal"></i> FULLY CODED & PREMUM APPS</div>
+        <h1>EXPERT BRO <span>DEVELOPER</span> HUB</h1>
+        <p>Ultra-Premium fully coded applications, extensions, and automated bots with live balance refresh, leaderboard simulation, and complete transaction features.</p>
+    </section>
+
+    <!-- Main Products Section -->
+    <div class="section-header">
+        <h2><i class="fas fa-laptop-code"></i> CODING APPLICATIONS & EXTENSIONS</h2>
+    </div>
+
+    <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="badge-premium">RECOMMENDED</div>
+            <div class="product-img-box">
+                <i class="fas fa-chart-line" style="color: #00f3ff;"></i>
+            </div>
+            <div class="product-title">Quotex Premium Fully Coded App</div>
+            <div class="product-price">$45</div>
+            <div class="product-desc">
+                Enjoy full premium app, refresh leaderboard, live balance, and live transactions. Fully premium and custom coded.
+            </div>
+            <div class="card-actions">
+                <button class="btn-cyber btn-buy" onclick="openBuyModal('Quotex Premium Fully Coded App', 45)"><i class="fas fa-bolt"></i> Buy Now</button>
+                <button class="btn-cyber btn-cart" onclick="addToCart('Quotex Premium Fully Coded App', 45)"><i class="fas fa-cart-plus"></i></button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="badge-premium">POPULAR</div>
+            <div class="product-img-box">
+                <i class="fas fa-puzzle-piece" style="color: #ff0055;"></i>
+            </div>
+            <div class="product-title">Quotex Extension</div>
+            <div class="product-price">$30</div>
+            <div class="product-desc">
+                Enjoy live account leaderboard features with seamless script integration and continuous updates.
+            </div>
+            <div class="card-actions">
+                <button class="btn-cyber btn-buy" onclick="openBuyModal('Quotex Extension', 30)"><i class="fas fa-bolt"></i> Buy Now</button>
+                <button class="btn-cyber btn-cart" onclick="addToCart('Quotex Extension', 30)"><i class="fas fa-cart-plus"></i></button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="badge-premium">HOT</div>
+            <div class="product-img-box">
+                <i class="fas fa-network-wired" style="color: #8a2be2;"></i>
+            </div>
+            <div class="product-title">Tradowix Coding</div>
+            <div class="product-price">$40</div>
+            <div class="product-desc">
+                Enjoy fully premium leaderboard, live balance refresh, and each & everything transaction system.
+            </div>
+            <div class="card-actions">
+                <button class="btn-cyber btn-buy" onclick="openBuyModal('Tradowix Coding', 40)"><i class="fas fa-bolt"></i> Buy Now</button>
+                <button class="btn-cyber btn-cart" onclick="addToCart('Tradowix Coding', 40)"><i class="fas fa-cart-plus"></i></button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <div class="badge-premium">ULTRA CLASS</div>
+            <div class="product-img-box">
+                <i class="fab fa-bitcoin" style="color: #ffd700;"></i>
+            </div>
+            <div class="product-title">Binance Coding</div>
+            <div class="product-price">$120</div>
+            <div class="product-desc">
+                Enjoy fully premium Binance-like real experience: Send money, receive money, withdraw, buy/sell coin, live balance refresh.
+            </div>
+            <div class="card-actions">
+                <button class="btn-cyber btn-buy" onclick="openBuyModal('Binance Coding', 120)"><i class="fas fa-bolt"></i> Buy Now</button>
+                <button class="btn-cyber btn-cart" onclick="addToCart('Binance Coding', 120)"><i class="fas fa-cart-plus"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bots Special Portion -->
+    <div class="bots-section">
+        <div class="section-header">
+            <h2><i class="fas fa-robot"></i> AUTOMATED TRADING BOTS</h2>
+        </div>
+        <div class="products-grid">
+            <!-- Bot 1 -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <i class="fas fa-seedling" style="color: #22c55e;"></i>
+                </div>
+                <div class="product-title">Mango AI Bot</div>
+                <div class="product-price">$10</div>
+                <div class="product-desc">High precision AI algorithm bot for signal generation and automation.</div>
+                <div class="card-actions">
+                    <button class="btn-cyber btn-buy" onclick="openBuyModal('Mango AI Bot', 10)"><i class="fas fa-bolt"></i> Buy Now</button>
+                    <button class="btn-cyber btn-cart" onclick="addToCart('Mango AI Bot', 10)"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- Bot 2 -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <i class="fas fa-ghost" style="color: #e879f9;"></i>
+                </div>
+                <div class="product-title">Meeru Bot</div>
+                <div class="product-price">$10</div>
+                <div class="product-desc">Ultra-fast automated trading script with customizable parameters.</div>
+                <div class="card-actions">
+                    <button class="btn-cyber btn-buy" onclick="openBuyModal('Meeru Bot', 10)"><i class="fas fa-bolt"></i> Buy Now</button>
+                    <button class="btn-cyber btn-cart" onclick="addToCart('Meeru Bot', 10)"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- Bot 3 -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <i class="fas fa-microchip" style="color: #38bdf8;"></i>
+                </div>
+                <div class="product-title">SP Bot</div>
+                <div class="product-price">$10</div>
+                <div class="product-desc">Smart pro execution bot with real-time risk management controls.</div>
+                <div class="card-actions">
+                    <button class="btn-cyber btn-buy" onclick="openBuyModal('SP Bot', 10)"><i class="fas fa-bolt"></i> Buy Now</button>
+                    <button class="btn-cyber btn-cart" onclick="addToCart('SP Bot', 10)"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <div class="section-header">
+        <h2><i class="fas fa-star"></i> VERIFIED CUSTOMER REVIEWS</h2>
+    </div>
+
+    <div class="reviews-container">
+        <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <a href="https://wa.me/923280680968?text=Hello%20Expert%20bro%20Devloper,%20I%20need%20help%20with%20your%20services." target="_blank" class="help-float" onclick="playCyberSound('help')">
+        <i class="fas fa-headset" style="font-size: 1.2rem;"></i> NEED HELP?
+    </a>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923280680968" target="_blank" class="whatsapp-float" onclick="playCyberSound('click')">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Buy Now Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-card">
+            <span class="close-modal" onclick="closeBuyModal()">&times;</span>
+            <div class="modal-title"><i class="fas fa-wallet" style="color: var(--gold-glow);"></i> PAYMENT METHOD</div>
+
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 15px;">
+                You are purchasing: <strong id="modalProdName" style="color: var(--cyan-glow);"></strong>
+            </p>
+
+            <div class="binance-box">
+                <div style="font-size: 0.85rem; color: #cbd5e1; text-transform: uppercase;">BINANCE PAY ID</div>
+                <div class="binance-id">1230607022</div>
+                <div class="binance-name"><i class="fas fa-user-check"></i> Account Name: money money</div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #94a3b8; text-align: center; margin-bottom: 20px;">
+                Send payment on this Binance ID. Once payment is completed, send a screenshot on WhatsApp for instant activation.
+            </p>
+
+            <a id="whatsappBtnModal" href="#" target="_blank" class="btn-cyber btn-buy" style="text-decoration: none; width: 100%; text-align: center;" onclick="playCyberSound('click')">
+                <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> SEND SCREENSHOT ON WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <!-- Sliding Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-family: 'Orbitron'; color: #fff;"><i class="fas fa-shopping-bag" style="color: var(--cyan-glow);"></i> YOUR CART</h3>
+            <span class="close-modal" style="position: static;" onclick="toggleCart()">&times;</span>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-total-box">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-family: 'Orbitron'; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cartTotal" style="color: var(--gold-glow);">$0</span>
+            </div>
+            <button class="btn-cyber btn-buy" style="width: 100%;" onclick="checkoutCart()">
+                <i class="fas fa-credit-card"></i> PROCEED TO CHECKOUT
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Beep Sound Toast Notification -->
+    <div class="toast-notify" id="toastNotify">
+        <i class="fas fa-check-circle" style="font-size: 1.4rem;"></i>
+        <span id="toastText">Item added to cart!</span>
+    </div>
+
+    <footer>
+        &copy; 2026 EXPERT BRO DEVLOPER — Queen Developer and Coder. All Rights Reserved.
+    </footer>
+
+    <!-- Audio Sound Effects & Logic Script -->
+    <script>
+        // Web Audio API Sound Synthesizer (Cyber & Hacker Sound Effects)
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playCyberSound(type) {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'add') {
+                    // "Tun" musical audio ping sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); // A5
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'hack' || type === 'buy') {
+                    // Futuristic Cyber Hacking Tone
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'help') {
+                    // Soft synth chime
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(660, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else {
+                    // Quick button tap
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                }
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        // Cart State Management
+        let cart = [];
+
+        function addToCart(title, price) {
+            playCyberSound('add');
+            cart.push({
+                title,
+                price
+            });
+            updateCartUI();
+            showToast(`"${title}" added to cart!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const itemsContainer = document.getElementById('cartItemsList');
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your cart is empty.</p>';
+                document.getElementById('cartTotal').innerText = '$0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight: 700; color: #fff;">${item.title}</div>
+                            <div style="color: var(--gold-glow); font-size: 0.9rem;">$${item.price}</div>
+                        </div>
+                        <i class="fas fa-trash" style="color: var(--magenta-glow); cursor: pointer;" onclick="removeFromCart(${index})"></i>
+                    </div>
+                `;
+            });
+
+            itemsContainer.innerHTML = html;
+            document.getElementById('cartTotal').innerText = `$${total}`;
+        }
+
+        function removeFromCart(index) {
+            playCyberSound('click');
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            playCyberSound('click');
+            document.getElementById('cartDrawer').classList.toggle('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotify');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Buy Modal Logic
+        function openBuyModal(productName, price) {
+            playCyberSound('hack');
+            document.getElementById('modalProdName').innerText = `${productName} ($${price})`;
+            const waMsg = encodeURIComponent(`Hello Expert bro Devloper, I have sent payment for ${productName} ($${price}). Here is my screenshot.`);
+            document.getElementById('whatsappBtnModal').href = `https://wa.me/923280680968?text=${waMsg}`;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closeBuyModal() {
+            playCyberSound('click');
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            const items = cart.map(i => i.title).join(', ');
+            const total = cart.reduce((acc, i) => acc + i.price, 0);
+            openBuyModal(`Cart Items (${items})`, total);
+            toggleCart();
+        }
+
+        // Generate 16 Customer Reviews Dynamically
+        const reviewData = [{
+                name: "Sufyan Khan",
+                text: "Good product! The Quotex app refresh leaderboard is working 100% smooth.",
+                rating: 5
+            },
+            {
+                name: "Fahad Shaikh",
+                text: "Good coding! Binance live balance refresh and send money feature is super realistic.",
+                rating: 5
+            },
+            {
+                name: "Zain Malik",
+                text: "Very good running! Best developer for Quotex extension.",
+                rating: 5
+            },
+            {
+                name: "Hamza Abbasi",
+                text: "Full luxury level code. Delivered within 5 minutes on WhatsApp!",
+                rating: 5
+            },
+            {
+                name: "Umer Farooq",
+                text: "Tradowix coding working great, live transaction refresh is flawless.",
+                rating: 5
+            },
+            {
+                name: "Bilal Chaudhry",
+                text: "Mango AI Bot performance is super amazing. High signal accuracy!",
+                rating: 5
+            },
+            {
+                name: "Danish Raza",
+                text: "Good product and ultra responsive seller. Recommended 100%.",
+                rating: 5
+            },
+            {
+                name: "Rizwan Ali",
+                text: "Meeru Bot & SP Bot both working perfectly fine.",
+                rating: 5
+            },
+            {
+                name: "Usman Ghani",
+                text: "Binance coding is worth every dollar. Real send/receive interface!",
+                rating: 5
+            },
+            {
+                name: "Adeel Akbar",
+                text: "Awesome coding quality. Very neat and luxury UI.",
+                rating: 5
+            },
+            {
+                name: "Kashif Saeed",
+                text: "Quotex extension working smooth with live account leaderboard.",
+                rating: 5
+            },
+            {
+                name: "Waqas Mahmood",
+                text: "Expert bro Devloper is real queen developer and coder!",
+                rating: 5
+            },
+            {
+                name: "Nabeel Hassan",
+                text: "Good coding, instant delivery, payment via Binance ID was super quick.",
+                rating: 5
+            },
+            {
+                name: "Haris Jameel",
+                text: "Very good running script. Highly satisfied with service.",
+                rating: 5
+            },
+            {
+                name: "Asad Iqbal",
+                text: "Super quality bot and prompt WhatsApp support.",
+                rating: 5
+            },
+            {
+                name: "Tahir Mehmood",
+                text: "Fully premium experience! Best trading developer.",
+                rating: 5
+            }
+        ];
+
+        const reviewsContainer = document.getElementById('reviewsGrid');
+        reviewData.forEach(r => {
+            const stars = '<i class="fas fa-star"></i>'.repeat(r.rating);
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="avatar">${r.name.charAt(0)}</div>
+                    <div class="user-info">
+                        <div class="name">${r.name}</div>
+                        <div class="tag"><i class="fas fa-check-circle"></i> Verified Buyer</div>
+                    </div>
+                </div>
+                <div class="stars">${stars}</div>
+                <div class="review-text">"${r.text}"</div>
+            `;
+            reviewsContainer.appendChild(card);
+        });
+
+        // Cyber Canvas Grid Background Animation
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const nodes = [];
+        for (let i = 0; i < 45; i++) {
+            nodes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: (Math.random() - 0.5) * 0.8,
+                radius: Math.random() * 2 + 1
+            });
+        }
+
+        function drawBackground() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.08)';
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i < nodes.length; i++) {
+                let n1 = nodes[i];
+                n1.x += n1.vx;
+                n1.y += n1.vy;
+
+                if (n1.x < 0 || n1.x > canvas.width) n1.vx *= -1;
+                if (n1.y < 0 || n1.y > canvas.height) n1.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(n1.x, n1.y, n1.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#00f3ff';
+                ctx.fill();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let n2 = nodes[j];
+                    let dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawBackground);
+        }
+        drawBackground();
+    </script>
+</body>
+
+</html>
